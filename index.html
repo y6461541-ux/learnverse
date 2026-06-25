@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnVerse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,.03);
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+}
+
+.logo span{
+color:#00d9ff;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul a:hover{
+color:#00d9ff;
+}
+
+.nav-btn{
+padding:12px 24px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#00d9ff,#8b5cf6);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+padding:0 20px;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:#00d9ff;
+filter:blur(180px);
+opacity:.2;
+left:-150px;
+top:-100px;
+}
+
+.hero::after{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:#8b5cf6;
+filter:blur(180px);
+opacity:.2;
+right:-150px;
+bottom:-100px;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:900px;
+}
+
+.tag{
+display:inline-block;
+padding:10px 20px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.05);
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:78px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero h1 span{
+background:linear-gradient(90deg,#00d9ff,#8b5cf6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+opacity:.8;
+}
+
+.buttons{
+margin-top:35px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.primary-btn{
+padding:16px 35px;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#00d9ff,#8b5cf6);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.secondary-btn{
+padding:16px 35px;
+border-radius:40px;
+border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.05);
+color:white;
+cursor:pointer;
+}
+
+/* Floating Cards */
+
+.card{
+position:absolute;
+padding:18px 25px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+animation:float 4s ease-in-out infinite;
+}
+
+.card1{
+top:25%;
+left:8%;
+}
+
+.card2{
+top:20%;
+right:10%;
+animation-delay:1s;
+}
+
+.card3{
+bottom:20%;
+left:12%;
+animation-delay:2s;
+}
+
+.card4{
+bottom:18%;
+right:10%;
+animation-delay:3s;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+.scroll{
+position:absolute;
+bottom:30px;
+opacity:.7;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:48px;
+}
+
+nav ul{
+display:none;
+}
+
+.card{
+display:none;
+}
+
+}
+/* Learning Paths */
+
+.paths{
+padding:120px 8%;
+background:#081020;
+}
+
+.section-title{
+text-align:center;
+font-size:55px;
+margin-bottom:15px;
+}
+
+.section-subtitle{
+text-align:center;
+opacity:.7;
+margin-bottom:70px;
+font-size:18px;
+}
+
+.paths-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.path-card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+padding:40px 30px;
+border-radius:25px;
+transition:.4s;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.path-card::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:#00d9ff;
+filter:blur(120px);
+opacity:0;
+top:-100px;
+right:-100px;
+transition:.4s;
+}
+
+.path-card:hover::before{
+opacity:.18;
+}
+
+.path-card:hover{
+transform:translateY(-12px);
+border-color:#00d9ff;
+}
+
+.path-icon{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.path-card h3{
+font-size:28px;
+margin-bottom:15px;
+}
+
+.path-card p{
+opacity:.75;
+line-height:1.8;
+}
+/* Why LearnVerse */
+
+.why{
+padding:120px 8%;
+background:#050816;
+}
+
+.why-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+.why-box{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+border-radius:25px;
+padding:35px;
+position:relative;
+transition:.4s;
+overflow:hidden;
+}
+
+.why-box:hover{
+transform:translateY(-10px);
+border-color:#8b5cf6;
+}
+
+.why-box span{
+font-size:60px;
+font-weight:700;
+opacity:.15;
+display:block;
+margin-bottom:10px;
+color:#00d9ff;
+}
+
+.why-box h3{
+font-size:26px;
+margin-bottom:15px;
+}
+
+.why-box p{
+opacity:.75;
+line-height:1.8;
+}
+
+.why-box::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:#8b5cf6;
+filter:blur(120px);
+opacity:0;
+top:-120px;
+right:-120px;
+transition:.4s;
+}
+
+.why-box:hover::before{
+opacity:.15;
+}/* Why LearnVerse */
+
+.why{
+padding:120px 8%;
+background:#050816;
+}
+
+.why-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+.why-box{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+border-radius:25px;
+padding:35px;
+position:relative;
+transition:.4s;
+overflow:hidden;
+}
+
+.why-box:hover{
+transform:translateY(-10px);
+border-color:#8b5cf6;
+}
+
+.why-box span{
+font-size:60px;
+font-weight:700;
+opacity:.15;
+display:block;
+margin-bottom:10px;
+color:#00d9ff;
+}
+
+.why-box h3{
+font-size:26px;
+margin-bottom:15px;
+}
+
+.why-box p{
+opacity:.75;
+line-height:1.8;
+}
+
+.why-box::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:#8b5cf6;
+filter:blur(120px);
+opacity:0;
+top:-120px;
+right:-120px;
+transition:.4s;
+}
+
+.why-box:hover::before{
+opacity:.15;
+}/* Why LearnVerse */
+
+.why{
+padding:120px 8%;
+background:#050816;
+}
+
+.why-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+.why-box{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+border-radius:25px;
+padding:35px;
+position:relative;
+transition:.4s;
+overflow:hidden;
+}
+
+.why-box:hover{
+transform:translateY(-10px);
+border-color:#8b5cf6;
+}
+
+.why-box span{
+font-size:60px;
+font-weight:700;
+opacity:.15;
+display:block;
+margin-bottom:10px;
+color:#00d9ff;
+}
+
+.why-box h3{
+font-size:26px;
+margin-bottom:15px;
+}
+
+.why-box p{
+opacity:.75;
+line-height:1.8;
+}
+
+.why-box::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:#8b5cf6;
+filter:blur(120px);
+opacity:0;
+top:-120px;
+right:-120px;
+transition:.4s;
+}
+
+.why-box:hover::before{
+opacity:.15;
+}
+/* AI Mentor Section */
+
+.ai-section{
+padding:120px 8%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+background:#081020;
+}
+
+.ai-tag{
+display:inline-block;
+padding:10px 20px;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:20px;
+}
+
+.ai-text h2{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.ai-text h2 span{
+background:linear-gradient(90deg,#00d9ff,#8b5cf6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.ai-text p{
+opacity:.75;
+line-height:1.9;
+margin-bottom:30px;
+}
+
+.ai-features{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.ai-features div{
+padding:15px;
+border-radius:15px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.ai-screen{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:30px;
+padding:25px;
+backdrop-filter:blur(20px);
+position:relative;
+overflow:hidden;
+}
+
+.ai-screen::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:#00d9ff;
+filter:blur(120px);
+opacity:.15;
+top:-100px;
+right:-100px;
+}
+
+.screen-header{
+font-size:20px;
+font-weight:600;
+margin-bottom:25px;
+}
+
+.chat-box{
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+max-width:80%;
+}
+
+.user{
+background:#8b5cf6;
+margin-left:auto;
+}
+
+.ai{
+background:rgba(255,255,255,.08);
+}
+
+@media(max-width:900px){
+
+.ai-section{
+grid-template-columns:1fr;
+}
+
+.ai-text h2{
+font-size:45px;
+}
+
+}
+/* Opportunities */
+
+.opportunities{
+padding:120px 8%;
+background:#050816;
+}
+
+.op-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+.op-card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:25px;
+padding:35px;
+text-align:center;
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.op-card::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:#8b5cf6;
+filter:blur(120px);
+opacity:0;
+top:-120px;
+right:-120px;
+transition:.4s;
+}
+
+.op-card:hover::before{
+opacity:.15;
+}
+
+.op-card:hover{
+transform:translateY(-12px);
+border-color:#8b5cf6;
+}
+
+.op-icon{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.op-card h3{
+font-size:28px;
+margin-bottom:15px;
+}
+
+.op-card p{
+opacity:.75;
+line-height:1.8;
+}
+/* Success Stories */
+
+.success{
+padding:120px 8%;
+background:#081020;
+text-align:center;
+}
+
+.success-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+.success-card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:25px;
+padding:40px 30px;
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.success-card:hover{
+transform:translateY(-10px);
+border-color:#00d9ff;
+}
+
+.success-card::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:#00d9ff;
+filter:blur(120px);
+opacity:0;
+top:-120px;
+right:-120px;
+transition:.4s;
+}
+
+.success-card:hover::before{
+opacity:.15;
+}
+
+.success-number{
+font-size:55px;
+font-weight:700;
+margin-bottom:15px;
+background:linear-gradient(90deg,#00d9ff,#8b5cf6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.success-card h3{
+margin-bottom:15px;
+font-size:24px;
+}
+
+.success-card p{
+opacity:.75;
+line-height:1.8;
+}
+/* Contact Section */
+
+.contact{
+padding:140px 8%;
+background:#050816;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.contact::before{
+content:'';
+position:absolute;
+width:400px;
+height:400px;
+background:#00d9ff;
+filter:blur(180px);
+opacity:.12;
+left:-100px;
+top:-100px;
+}
+
+.contact::after{
+content:'';
+position:absolute;
+width:400px;
+height:400px;
+background:#8b5cf6;
+filter:blur(180px);
+opacity:.12;
+right:-100px;
+bottom:-100px;
+}
+
+.contact-content{
+position:relative;
+z-index:2;
+max-width:800px;
+margin:auto;
+}
+
+.contact h2{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.contact p{
+font-size:18px;
+opacity:.75;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+.contact-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.contact-btn{
+padding:16px 35px;
+border:none;
+border-radius:40px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.contact-btn.primary{
+background:linear-gradient(90deg,#00d9ff,#8b5cf6);
+color:white;
+}
+
+.contact-btn.secondary{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+color:white;
+}
+
+@media(max-width:768px){
+
+.contact h2{
+font-size:40px;
+}
+
+}
+/* Footer */
+
+.footer{
+background:#081020;
+padding:80px 8% 30px;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-container{
+display:flex;
+justify-content:space-between;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.footer-logo h2{
+font-size:35px;
+margin-bottom:15px;
+}
+
+.footer-logo span{
+color:#00d9ff;
+}
+
+.footer-logo p{
+max-width:350px;
+opacity:.7;
+line-height:1.8;
+}
+
+.footer-links{
+display:flex;
+gap:80px;
+flex-wrap:wrap;
+}
+
+.footer-links h3{
+margin-bottom:20px;
+}
+
+.footer-links ul{
+list-style:none;
+}
+
+.footer-links li{
+margin-bottom:10px;
+opacity:.75;
+}
+
+.footer-links a{
+text-decoration:none;
+color:white;
+}
+
+.footer-links a:hover{
+color:#00d9ff;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:50px;
+padding-top:25px;
+border-top:1px solid rgba(255,255,255,.08);
+opacity:.6;
+}
+
+@media(max-width:768px){
+
+.footer-container{
+flex-direction:column;
+}
+
+.footer-links{
+gap:40px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+
+<div class="logo">
+Learn<span>Verse</span>
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Courses</a></li>
+<li><a href="#">Opportunities</a></li>
+<li><a href="#">About</a></li>
+</ul>
+
+<button class="nav-btn">
+Get Started
+</button>
+
+</nav>
+
+<section class="hero">
+
+<div class="card card1">💻 Programming</div>
+<div class="card card2">🎬 Video Editing</div>
+<div class="card card3">🌎 English</div>
+<div class="card card4">🚀 Opportunities</div>
+
+<div class="hero-content">
+
+<div class="tag">
+The Future of Learning
+</div>
+
+<h1>
+Learn Skills.
+<br>
+Create Your
+<span>Future</span>
+</h1>
+
+<p>
+Master Programming, Video Editing, English,
+and discover exciting opportunities through one
+modern learning platform designed for ambitious students.
+</p><div class="buttons">
+<button class="primary-btn">
+Start Learning
+</button>
+
+<button class="secondary-btn">
+Explore More
+</button>
+</div>
+
+</div>
+
+<div class="scroll">
+Scroll down
+</div>
+
+</section>
+
+<section class="paths">
+
+<h2 class="section-title">
+Explore Learning Paths
+</h2>
+
+<p class="section-subtitle">
+Choose your learning journey and start building real skills.
+</p>
+
+<div class="paths-grid">
+
+<div class="path-card">
+<div class="path-icon">💻</div>
+<h3>Programming</h3>
+<p>
+Learn HTML, CSS, JavaScript and modern web development.
+</p>
+</div>
+
+<div class="path-card">
+<div class="path-icon">🎬</div>
+<h3>Video Editing</h3>
+<p>
+Master editing, motion graphics and content creation.
+</p>
+</div>
+
+<div class="path-card">
+<div class="path-icon">🌍</div>
+<h3>English</h3>
+<p>
+Improve speaking, listening and communication skills.
+</p>
+</div>
+
+<div class="path-card">
+<div class="path-icon">🚀</div>
+<h3>Opportunities</h3>
+<p>
+Find scholarships, internships, competitions and events.
+</p>
+</div>
+
+</div>
+
+</section>
+<section class="why">
+
+<h2 class="section-title">
+Why LearnVerse?
+</h2>
+
+<p class="section-subtitle">
+Everything you need to learn, grow and discover opportunities.
+</p>
+
+<div class="why-container">
+
+<div class="why-box">
+<span>01</span>
+<h3>Learn Practical Skills</h3>
+<p>
+Real-world skills that help students build projects and gain experience.
+</p>
+</div>
+
+<div class="why-box">
+<span>02</span>
+<h3>AI-Powered Learning</h3>
+<p>
+Get smarter guidance and personalized learning support.
+</p>
+</div>
+
+<div class="why-box">
+<span>03</span>
+<h3>Opportunities Hub</h3>
+<p>
+Access internships, scholarships and competitions in one place.
+</p>
+</div>
+
+<div class="why-box">
+<span>04</span>
+<h3>Community Growth</h3>
+<p>
+Connect with learners, mentors and ambitious students.
+</p>
+</div>
+
+</div>
+
+</section>
+<section class="ai-section">
+
+<div class="ai-text">
+
+<span class="ai-tag">
+🤖 AI Powered Learning
+</span>
+
+<h2>
+Your Personal
+<span>AI Mentor</span>
+</h2>
+
+<p>
+Ask questions, get instant explanations,
+practice concepts and receive personalized guidance
+whenever you need it.
+</p>
+
+<div class="ai-features">
+
+<div>⚡ Instant Answers</div>
+<div>🎯 Personalized Learning</div>
+<div>📚 Course Assistance</div>
+<div>🚀 Faster Progress</div>
+
+</div>
+
+</div>
+
+<div class="ai-screen">
+
+<div class="screen-header">
+AI Assistant
+</div>
+
+<div class="chat-box user">
+How can I improve my JavaScript skills?
+</div>
+
+<div class="chat-box ai">
+Build projects, practice daily and focus on problem solving.
+</div>
+
+<div class="chat-box user">
+Can you explain APIs?
+</div>
+
+<div class="chat-box ai">
+Sure! APIs allow applications to communicate and exchange data.
+</div>
+
+</div>
+
+</section>
+<section class="opportunities">
+
+<h2 class="section-title">
+Opportunities Hub
+</h2>
+
+<p class="section-subtitle">
+Explore exciting opportunities that help you grow beyond learning.
+</p>
+
+<div class="op-grid">
+
+<div class="op-card">
+<div class="op-icon">🎓</div>
+<h3>Scholarships</h3>
+<p>
+Discover local and international scholarships for students.
+</p>
+</div>
+
+<div class="op-card">
+<div class="op-icon">💼</div>
+<h3>Internships</h3>
+<p>
+Gain real-world experience through internships and training programs.
+</p>
+</div>
+
+<div class="op-card">
+<div class="op-icon">🏆</div>
+<h3>Competitions</h3>
+<p>
+Participate in challenges and competitions to showcase your skills.
+</p>
+</div>
+
+<div class="op-card">
+<div class="op-icon">🌍</div>
+<h3>Events</h3>
+<p>
+Join workshops, webinars and networking opportunities.
+</p>
+</div>
+
+</div>
+
+</section>
+<section class="success">
+
+<h2 class="section-title">
+Success Stories
+</h2>
+
+<p class="section-subtitle">
+Students growing, learning and achieving more every day.
+</p>
+
+<div class="success-grid">
+
+<div class="success-card">
+<div class="success-number">1000+</div>
+<h3>Active Learners</h3>
+<p>
+Students continuously learning and improving their skills.
+</p>
+</div>
+
+<div class="success-card">
+<div class="success-number">50+</div>
+<h3>Opportunities Shared</h3>
+<p>
+Scholarships, internships and competitions shared regularly.
+</p>
+</div>
+
+<div class="success-card">
+<div class="success-number">200+</div>
+<h3>Projects Created</h3>
+<p>
+Learners applying knowledge through practical projects.
+</p>
+</div>
+
+</div>
+
+</section>
+<section class="contact">
+
+<div class="contact-content">
+
+<h2>Let's Build Your Future Together</h2>
+
+<p>
+Start your learning journey today and unlock endless opportunities.
+</p>
+
+<div class="contact-buttons">
+<button class="contact-btn primary">
+Get Started
+</button>
+
+<button class="contact-btn secondary">
+Contact Us
+</button>
+</div>
+
+</div>
+
+</section>
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-logo">
+<h2>Learn<span>Verse</span></h2>
+<p>
+Empowering students through learning, innovation and opportunities.
+</p>
+</div>
+
+<div class="footer-links">
+
+<div>
+<h3>Platform</h3>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Courses</a></li>
+<li><a href="#">AI Mentor</a></li>
+<li><a href="#">Opportunities</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Resources</h3>
+<ul>
+<li><a href="#">Blog</a></li>
+<li><a href="#">Events</a></li>
+<li><a href="#">Community</a></li>
+<li><a href="#">Support</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Contact</h3>
+<ul>
+<li>Email</li>
+<li>Instagram</li>
+<li>LinkedIn</li>
+<li>Facebook</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 LearnVerse. All Rights Reserved.
+</div>
+
+</footer>
+</body>
+</html>
